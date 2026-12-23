@@ -8,6 +8,7 @@ from main.admin.util import pluralize
 from main.models import AboutPost, AppPost, ChangelogPost, Feed, Post
 from main.models.formats import Formats
 from main.models.posts.app import AppResource
+from main.models.posts.feed import FeedsMixin
 
 
 @admin.action
@@ -104,7 +105,8 @@ class BasePostAdmin(BaseAdmin):
 
     def get_changeform_initial_data(self, request):
         initial = super().get_changeform_initial_data(request)
-        initial["feeds"] = [x.pk for x in self.model.get_default_feeds()]
+        if isinstance(self.model, FeedsMixin):
+            initial["feeds"] = [x.pk for x in self.model.get_default_feeds()]
         return initial
 
 
