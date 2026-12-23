@@ -9,4 +9,4 @@ python manage.py sample_github_data
 
 python manage.py createsuperuser --noinput --username "michael" --email "michael@beatonma.org"
 
-python manage.py runserver_plus 0.0.0.0:8000
+python manage.py runserver 0.0.0.0:8000

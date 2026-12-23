@@ -15,7 +15,6 @@ _THIRD_PARTY_APPS = [
     "adminsortable2",
     "colorfield",
     "taggit",
-    "django_extensions",
     "django_user_agents",
 ]
 _FIRST_PARTY_APPS = [
@@ -31,9 +30,4 @@ _PROJECT_APPS = [
     "main",
     "webmentions_tester",
 ]
-_DEBUG_APPS = [
-    "debug_toolbar",
-]
 INSTALLED_APPS = _DJANGO_APPS + _THIRD_PARTY_APPS + _FIRST_PARTY_APPS + _PROJECT_APPS
-if environment.DEBUG and not environment.TESTING:
-    INSTALLED_APPS += _DEBUG_APPS

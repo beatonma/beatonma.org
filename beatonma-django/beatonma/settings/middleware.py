@@ -21,10 +21,4 @@ _DEBUG_MIDDLEWARE = [
 ]
 MIDDLEWARE = _DJANGO_MIDDLEWARE + _THIRD_PARTY_MIDDLEWARE + _PROJECT_MIDDLEWARE
 if environment.DEBUG and not environment.TESTING:
-    MIDDLEWARE.insert(
-        MIDDLEWARE.index(
-            "django.contrib.flatpages.middleware.FlatpageFallbackMiddleware"
-        ),
-        "debug_toolbar.middleware.DebugToolbarMiddleware",
-    )
     MIDDLEWARE += _DEBUG_MIDDLEWARE
