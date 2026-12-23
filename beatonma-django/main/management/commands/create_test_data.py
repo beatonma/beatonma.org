@@ -6,7 +6,7 @@ from common.models import BaseModel
 from common.models.util import implementations_of
 from github.management.commands import sample_github_data as sample_github
 from github.models import CachedResponse
-from main.models import SiteHCard
+from main.models import AboutPost, SiteHCard
 from main.tasks import sample_data as sample
 
 TESTDATA_DATE = date.today()
@@ -23,6 +23,14 @@ class Command(BaseCommand):
         _create_test_data()
 
     def clear(self):
+        while True:
+            # `parent` field is protected so delete children first.
+            qs = AboutPost.objects.filter(child__isnull=True)
+            if qs.exists():
+                qs.delete()
+            else:
+                break
+
         for Model in self.models:
             Model.objects.all().delete()
 
