@@ -26,6 +26,9 @@ RUN npm ci && npm cache clean --force
 
 COPY ./frontend /app
 
+# https://nextjs.org/telemetry
+ENV NEXT_TELEMETRY_DISABLED=1
+
 ARG NEXT_PUBLIC_SITE_NAME
 ENV NEXT_PUBLIC_SITE_NAME=$NEXT_PUBLIC_SITE_NAME
 

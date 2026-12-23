@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   trailingSlash: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   async rewrites() {
     if (process.env.NODE_ENV === "development") {
       return [

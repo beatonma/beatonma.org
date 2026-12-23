@@ -25,6 +25,12 @@ location / {
     limit_req zone=by_uri burst=20 nodelay;
 }
 
+location /_next/ {
+    proxy_pass http://next;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+
 location ~ (/api|/feed|/${ADMIN_URL}|/${BMA_NOTIFICATIONS_URL}) {
     proxy_pass http://django;
     proxy_set_header Host $http_host;
