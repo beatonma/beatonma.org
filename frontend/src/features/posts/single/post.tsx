@@ -78,12 +78,7 @@ export const PostPage = (props: {
       <PublishingStatus post={post} />
 
       <main className={classes("mb-24 grid", styles.postGridAreas)}>
-        <article
-          className={classes(
-            "h-entry grid subgrid-span-full gap-y-4 w-full",
-            styles.postGridAreas,
-          )}
-        >
+        <article className="h-entry grid subgrid-span-full gap-y-4 w-full">
           <PostMetadata url={post.url} />
           <HeroHtml
             hero_html={post.hero_html}

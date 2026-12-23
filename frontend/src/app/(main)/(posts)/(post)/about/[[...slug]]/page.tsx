@@ -44,7 +44,7 @@ const AboutPage = ({ about }: { about: AboutDetail }) => (
     customContent={{
       extraContent: (context) => (
         <AboutNavigation
-          className="card card-content surface-alt mt-16"
+          className={`${context.insetsClass} card card-content surface-alt mt-16`}
           about={about}
         />
       ),
