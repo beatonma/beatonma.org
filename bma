@@ -39,7 +39,7 @@ case "$context" in
     ;;
 
   "api")
-    run_command npx @hey-api/openapi-ts@next -f "./frontend/openapi-ts.config.ts"
+    run_command npx openapi-typescript ./openapi.json -o ./frontend/src/api/schema.d.ts
     exit 0
     ;;
 

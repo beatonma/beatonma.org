@@ -14,7 +14,7 @@ jest.mock("./browser.ts", () => {
   return {
     /* Prevent calls to useRouter from next/navigation during unit tests. */
     useUpdateLocationQuery: () => {
-      return () => console.info("mocked: useUpdateLocationQuery");
+      return () => console.debug("mocked: useUpdateLocationQuery");
     },
   };
 });
@@ -29,6 +29,7 @@ const loader: PaginationLoader<PostPreview, FeedQuery> = async (
   const response = {};
 
   return {
+    url: "https://localhost/mock-url/",
     data: {
       items: items,
       count: data.length,

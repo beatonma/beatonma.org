@@ -1,6 +1,6 @@
 "use client";
 
-import { WebmentionsTesterEndpoint } from "@/api/types";
+import { Endpoints } from "@/api/client";
 import { TintedButton } from "@/components/button";
 import { Callout } from "@/components/callout";
 import { parseDate } from "@/components/datetime";
@@ -74,7 +74,7 @@ export const WebmentionsTesterPage = (props: WebmentionsTesterPage) => {
 };
 
 const SubmitWebmentionForm = () => {
-  const actionPath: WebmentionsTesterEndpoint = "/api/webmentions_tester/";
+  const actionPath = Endpoints.WebmentionsTester;
 
   return (
     <form action={actionPath} method="post">

@@ -12,10 +12,19 @@ x-volume-django: &volume-django
     read_only: true
 
 services:
+  db:
+    <<: *common
+    extends:
+      file: ./compose.common.yml
+      service: postgres
+
   django:
     <<: *common
     build:
       target: test_django
+    depends_on:
+      db:
+        condition: service_healthy
     extends:
       file: ./compose.common.yml
       service: django
@@ -50,9 +59,9 @@ services:
       service: nginx
     depends_on:
       django:
-          condition: service_healthy
+        condition: service_healthy
       next:
-          condition: service_healthy
+        condition: service_healthy
     ports:
       - "82:80"
 

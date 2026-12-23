@@ -9,12 +9,12 @@ export interface Failure {
 }
 
 interface NetworkSuccess<T> extends Success<T> {
-  request: Request;
+  url: string | URL;
   response: Response;
 }
 
 interface NetworkFailure extends Failure {
-  request?: Request;
+  url: string | URL;
   response?: Response;
 }
 

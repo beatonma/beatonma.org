@@ -1,7 +1,6 @@
 const defaultTimeout = 2_000;
 
 module.exports = require("cypress").defineConfig({
-  allowCypressEnv: false,
   chromeWebSecurity: false, // Allow access to iframe elements (specifically: recaptcha)
   e2e: {
     experimentalRunAllSpecs: true,

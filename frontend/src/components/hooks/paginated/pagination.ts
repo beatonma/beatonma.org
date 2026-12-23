@@ -137,9 +137,9 @@ export const usePagination = <T, Q extends PaginationQuery>(
 
       const result = await loader(query, abortController?.current.signal);
       if (!isSuccess(result)) {
-        const { request, response } = result;
+        const { url, response } = result;
         setError(
-          `${response?.status ?? 500}: ${request?.url ?? "Failed to build request"}`,
+          `${response?.status ?? 500}: ${url ?? "Failed to build request"}`,
         );
         return;
       }

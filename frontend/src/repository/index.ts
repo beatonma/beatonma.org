@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import * as sdk from "@/api/client";
+import * as client from "@/api/client";
 import {
   NetworkResult,
   getDataOr404,
@@ -51,7 +51,7 @@ const resolveSlugOr404 = async (slug: Slug): Promise<string> => {
 const getGlobalState: (
   signal?: AbortSignal,
 ) => Promise<GlobalState | null> = async (signal) => {
-  const response = await sdk.mainApiGlobalStateGetGlobalState({ signal });
+  const response = await client.mainApiGlobalStateGetGlobalState({ signal });
 
   return getDataOrNull<GlobalState>(response);
 };
@@ -60,13 +60,13 @@ const getPaginatedPosts: (
   query: FeedQuery,
   signal?: AbortSignal,
 ) => Promise<NetworkResult<Paginated<PostPreview>>> = async (query, signal) => {
-  return await sdk.mainApiPostsPostFeed({ query, signal });
+  return await client.mainApiPostsPostFeed(query, { signal });
 };
 
 const getGithubRecent: (
   signal?: AbortSignal,
 ) => Promise<GithubRecentEvents | null> = async (signal) => {
-  const response = await sdk.githubApiGetGithubEvents({ signal });
+  const response = await client.githubApiGetGithubEvents({ signal });
 
   return getDataOrNull<GithubRecentEvents>(response);
 };
@@ -75,12 +75,10 @@ const getWebmentionsTester: (
   urlPath: string,
   signal?: AbortSignal,
 ) => Promise<WebmentionTesterSchema> = async (urlPath, signal) => {
-  const response = await sdk.webmentionsTesterApiGetTemporaryWebmentions({
-    query: {
-      url_path: urlPath,
-    },
-    signal,
-  });
+  const response = await client.webmentionsTesterApiGetTemporaryWebmentions(
+    urlPath,
+    { signal },
+  );
 
   return getDataOrThrow<WebmentionTesterSchema>(
     response,
@@ -93,7 +91,9 @@ const getApp: (slug: Slug, signal?: AbortSignal) => Promise<AppDetail> = async (
   signal,
 ) => {
   const _slug = await resolveSlugOr404(slug);
-  const response = await sdk.mainApiPostsApp({ path: { slug: _slug }, signal });
+  const response = await client.mainApiPostsApp(_slug, {
+    signal,
+  });
 
   return getDataOr404<AppDetail>(response);
 };
@@ -103,10 +103,7 @@ const getChangelog: (
   signal?: AbortSignal,
 ) => Promise<ChangelogDetail> = async (slug, signal) => {
   const _slug = await resolveSlugOr404(slug);
-  const response = await sdk.mainApiPostsChangelog({
-    path: { slug: _slug },
-    signal,
-  });
+  const response = await client.mainApiPostsChangelog(_slug, { signal });
 
   return getDataOr404<ChangelogDetail>(response);
 };
@@ -116,8 +113,7 @@ const getPost: (
   signal?: AbortSignal,
 ) => Promise<PostDetail> = async (slug, signal) => {
   const _slug = await resolveSlugOr404(slug);
-  const response = await sdk.mainApiPostsPost({
-    path: { slug: _slug },
+  const response = await client.mainApiPostsPost(_slug, {
     signal,
   });
 
@@ -130,8 +126,8 @@ const getAboutPage: (
 ) => Promise<AboutDetail> = async (slug, signal) => {
   const resolvedSlug = await resolveSlug(slug);
   const response = await (resolvedSlug
-    ? sdk.mainApiPostsAbout({ path: { path: resolvedSlug }, signal })
-    : sdk.mainApiPostsAboutRoot());
+    ? client.mainApiPostsAbout(resolvedSlug, { signal })
+    : client.mainApiPostsAboutRoot());
 
   return getDataOr404<AboutDetail>(response);
 };
@@ -139,13 +135,13 @@ const getAboutPage: (
 const getTags: (
   signal?: AbortSignal,
 ) => Promise<Array<TagDetail> | null> = async (signal) => {
-  const response = await sdk.mainApiTagsTags({ signal });
+  const response = await client.mainApiTagsTags({ signal });
 
   return getDataOrNull<Array<TagDetail>>(response);
 };
 
 const contact = async (form: ContactForm, signal?: AbortSignal) => {
-  const response = await sdk.contactApiSendMail({ body: form, signal });
+  const response = await client.contactApiSendMail(form, { signal });
 
   return getDataOrNull<never>(response);
 };
@@ -154,10 +150,7 @@ const redirect: (
   path: string,
   signal?: AbortSignal,
 ) => Promise<string> = async (path, signal) => {
-  const response = await sdk.mainApiStatusCheckRedirect({
-    query: { path },
-    signal,
-  });
+  const response = await client.mainApiStatusCheckRedirect(path, { signal });
 
   const data = await getDataOrThrow<Redirect>(response, "redirect");
   return data.redirect;
